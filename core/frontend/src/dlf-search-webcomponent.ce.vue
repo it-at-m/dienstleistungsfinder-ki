@@ -281,10 +281,6 @@ const scoreResult = (value: boolean) => {
 </script>
 
 <template>
-  <link
-    href="https://assets.muenchen.de/mde/1.1.19/css/style.css"
-    rel="stylesheet"
-  />
   <main>
     <div>
       <!--
@@ -301,7 +297,7 @@ const scoreResult = (value: boolean) => {
         -->
       <div v-html="dlfIconsSprite" />
 
-      <dlf-intro labelfor="dlf-searchbar">
+      <dlf-intro>
         <dlf-searchbar
           id="dlf-searchbar"
           :submit-query="submitQuery"
@@ -365,92 +361,87 @@ const scoreResult = (value: boolean) => {
         </div>
       </dlf-intro>
 
-      <div class="container">
-        <div class="m-component__grid">
-          <div class="main-body-container">
-            <dlf-example-list
-              v-if="!loading && initial"
-              :examples="config.examples"
-              :submit-query="submitQuery"
-            />
+      <div class="main-body-container">
+        <dlf-example-list
+          v-if="!loading && initial"
+          :examples="config.examples"
+          :submit-query="submitQuery"
+        />
 
-            <div v-else>
-              <div
-                v-if="
-                  loading == false &&
-                  found_documents.length == 0 &&
-                  initial == false &&
-                  fehler == ''
-                "
+        <div v-else>
+          <div
+            v-if="
+              loading == false &&
+              found_documents.length == 0 &&
+              initial == false &&
+              fehler == ''
+            "
+          >
+            <muc-callout type="warning">
+              <template #header
+                >Wir haben leider keine passende Dienstleistung zu Ihrer
+                Suchanfrage gefunden.</template
               >
-                <muc-callout type="warning">
-                  <template #header
-                    >Wir haben leider keine passende Dienstleistung zu Ihrer
-                    Suchanfrage gefunden.</template
-                  >
-                  <template #content>
-                    <p>
-                      Entschuldigung. Für Ihre Frage konnte unsere Künstliche
-                      Intelligenz leider kein passendes Ergebnis finden.
-                      Vielleicht versuchen Sie es noch einmal mit einer anderen
-                      Frage?
-                    </p>
-                  </template>
-                </muc-callout>
-              </div>
-              <div v-if="fehler != ''">
-                <muc-callout
-                  title="No documents found"
-                  type="error"
-                >
-                  <template #header>Ein Fehler ist aufgetreten.</template>
-                  <template #content>
-                    <p>{{ fehler }}</p>
-                  </template>
-                </muc-callout>
-              </div>
-
-              <div
-                v-if="found_documents.length > 0"
-                ref="documentListRef"
-              >
-                <dlf-document-list
-                  :documents="found_documents"
-                  :loading-documents="loading_docs"
-                />
-              </div>
-              <div class="progress-container">
-                <dlf-progress
-                  v-if="loading"
-                  :progress="loading_progress"
-                  :msg="progress_msg"
-                  :style="{
-                    marginTop: found_documents.length > 0 ? '40px' : '0',
-                  }"
-                />
-              </div>
-            </div>
-            <div style="height: 48px"></div>
-            <muc-callout
-              title="Disclaimer"
-              type="info"
-              class="heading disclaimer-callout"
-            >
-              <template #header>Rechtliche Hinweise</template>
               <template #content>
                 <p>
-                  Die von diesem System bereitgestellten Informationen dienen
-                  als erste Orientierung und können keine rechtliche oder
-                  fachspezifische Beratung ersetzen. Die Stadt München übernimmt
-                  keine Gewähr für die Richtigkeit und Vollständigkeit der
-                  automatisch generierten Antworten und empfiehlt bei wichtigen
-                  Angelegenheiten den direkten Kontakt mit den zuständigen
-                  städtischen Behörden.
+                  Entschuldigung. Für Ihre Frage konnte unsere Künstliche
+                  Intelligenz leider kein passendes Ergebnis finden. Vielleicht
+                  versuchen Sie es noch einmal mit einer anderen Frage?
                 </p>
               </template>
             </muc-callout>
           </div>
+          <div v-if="fehler != ''">
+            <muc-callout
+              title="No documents found"
+              type="error"
+            >
+              <template #header>Ein Fehler ist aufgetreten.</template>
+              <template #content>
+                <p>{{ fehler }}</p>
+              </template>
+            </muc-callout>
+          </div>
+
+          <div
+            v-if="found_documents.length > 0"
+            ref="documentListRef"
+          >
+            <dlf-document-list
+              :documents="found_documents"
+              :loading-documents="loading_docs"
+            />
+          </div>
+          <div class="progress-container">
+            <dlf-progress
+              v-if="loading"
+              :progress="loading_progress"
+              :msg="progress_msg"
+              :style="{
+                marginTop: found_documents.length > 0 ? '40px' : '0',
+              }"
+            />
+          </div>
         </div>
+        <div class="disclaimer-spacing"></div>
+        <muc-callout
+          title="Disclaimer"
+          type="info"
+          class="heading disclaimer-callout"
+        >
+          <template #header>Rechtliche Hinweise</template>
+          <template #content>
+            <p>
+              Die von diesem System bereitgestellten Informationen dienen als
+              erste Orientierung und können keine rechtliche oder
+              fachspezifische Beratung ersetzen. Die Stadt München übernimmt
+              keine Gewähr für die Richtigkeit und Vollständigkeit der
+              automatisch generierten Antworten und empfiehlt bei wichtigen
+              Angelegenheiten den direkten Kontakt mit den zuständigen
+              städtischen Behörden.
+            </p>
+          </template>
+        </muc-callout>
       </div>
       <dlf-feedback
         v-model="feedback_state"
@@ -464,33 +455,33 @@ const scoreResult = (value: boolean) => {
 </template>
 
 <style>
-@import "@muenchen/muc-patternlab-vue/assets/css/custom-style.css";
-@import "@muenchen/muc-patternlab-vue/muc-patternlab-vue.css";
+:host {
+  display: block;
+  font-family: var(--mde-typography-font-family-base);
+  color: var(--mde-color-body);
+}
 
 .heading {
   margin-bottom: 0.5em;
 }
 
 .disclaimer-callout {
-  margin-left: 0.375rem;
-  margin-right: 0.375rem;
+  margin: 0;
 }
 
 .main-body-container {
-  margin-left: 20%;
-  margin-right: 20%;
+  box-sizing: border-box;
+  max-width: 50rem;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
-  padding-bottom: 56px;
-  padding-top: 56px;
+  padding: 56px 24px;
 }
 
 @media screen and (max-width: 768px) {
   .main-body-container {
-    padding-top: 40px;
-    padding-bottom: 40px;
+    padding: 40px 16px;
   }
 }
 
@@ -505,11 +496,8 @@ const scoreResult = (value: boolean) => {
   justify-content: center;
 }
 
-@media screen and (max-width: 768px) {
-  .main-body-container {
-    margin-left: 0%;
-    margin-right: 0%;
-  }
+.disclaimer-spacing {
+  height: 48px;
 }
 
 /* simple styling for keyword chips */
@@ -520,10 +508,10 @@ const scoreResult = (value: boolean) => {
 }
 
 .advanced-toggle {
-  background-color: #eef3ff;
-  color: #1b2a4e;
-  border: 1px solid #c9d6ff;
-  border-radius: 6px;
+  background-color: var(--mde-color-background-body);
+  color: var(--mde-color-action-default);
+  border: 1px solid var(--mde-color-action-default);
+  border-radius: var(--mde-border-radius-pill);
   padding: 8px 14px;
   font-size: 0.95rem;
   cursor: pointer;
@@ -535,19 +523,19 @@ const scoreResult = (value: boolean) => {
 
 .advanced-toggle:hover,
 .advanced-toggle:focus {
-  background-color: #e0e8ff;
-  border-color: #b3c4ff;
+  background-color: var(--mde-color-background-subtle);
+  border-color: var(--mde-color-action-hover);
 }
 
 .advanced-toggle:focus {
-  outline: 3px solid rgba(36, 59, 114, 0.25);
-  outline-offset: 2px;
+  outline: var(--mde-focus-ring-width) solid var(--mde-color-focus-outline);
+  outline-offset: var(--mde-focus-ring-offset);
 }
 
 .advanced-toggle[aria-expanded="true"] {
-  background-color: #e0e8ff;
-  border-color: #b3c4ff;
-  color: #18264a;
+  background-color: var(--mde-color-background-subtle);
+  border-color: var(--mde-color-action-hover);
+  color: var(--mde-color-action-hover);
 }
 
 .keyword-filter {
@@ -571,10 +559,10 @@ const scoreResult = (value: boolean) => {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background-color: #243b72;
-  border: 1px solid #243b72;
-  border-radius: 6px;
-  color: #ffffff;
+  background-color: var(--mde-color-action-default);
+  border: 1px solid var(--mde-color-action-default);
+  border-radius: var(--mde-border-radius-pill);
+  color: var(--mde-color-action-text);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -583,13 +571,13 @@ const scoreResult = (value: boolean) => {
 
 .apply-filters:hover,
 .apply-filters:focus {
-  background-color: #1b2a4e;
-  border-color: #1b2a4e;
+  background-color: var(--mde-color-action-hover);
+  border-color: var(--mde-color-action-hover);
 }
 
 .apply-filters:focus {
-  outline: 3px solid rgba(36, 59, 114, 0.25);
-  outline-offset: 2px;
+  outline: var(--mde-focus-ring-width) solid var(--mde-color-focus-outline);
+  outline-offset: var(--mde-focus-ring-offset);
 }
 
 .clear-filters {
@@ -598,10 +586,10 @@ const scoreResult = (value: boolean) => {
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background-color: #ffffff;
-  border: 1px solid #c9d6ff;
-  border-radius: 6px;
-  color: #1b2a4e;
+  background-color: var(--mde-color-background-body);
+  border: 1px solid var(--mde-color-action-default);
+  border-radius: var(--mde-border-radius-pill);
+  color: var(--mde-color-action-default);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -611,12 +599,12 @@ const scoreResult = (value: boolean) => {
 
 .clear-filters:hover,
 .clear-filters:focus {
-  background-color: #e0e8ff;
-  border-color: #b3c4ff;
+  background-color: var(--mde-color-background-subtle);
+  border-color: var(--mde-color-action-hover);
 }
 
 .clear-filters:focus {
-  outline: 3px solid rgba(36, 59, 114, 0.25);
-  outline-offset: 2px;
+  outline: var(--mde-focus-ring-width) solid var(--mde-color-focus-outline);
+  outline-offset: var(--mde-focus-ring-offset);
 }
 </style>

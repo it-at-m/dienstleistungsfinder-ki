@@ -112,9 +112,9 @@ const ai_response = computed(() =>
 .ai_response {
   margin: 0;
   padding: 16px;
-  background-color: #e5eef5;
-  border-radius: 10px;
-  width: 100%;
+  background-color: var(--mde-color-background-subtle);
+  border-radius: var(--mde-border-radius-sm);
+  box-sizing: border-box;
 }
 
 :deep(.ai_response > ul) {

@@ -32,7 +32,7 @@ Host pages can preconfigure comma-separated metadata filters:
 ></dlf-search-webcomponent>
 ```
 
-The component uses Shadow DOM through Vue's custom-element build. It imports the Munich design-system stylesheet and bundles icon sprites and component styles.
+The component uses Shadow DOM through Vue's custom-element build. It bundles the Munich facelift styles, tokens, fonts and icon sprites. The included design package is a test release and must be replaced with the approved production release before deployment.
 
 ## Build modes
 
@@ -42,6 +42,7 @@ The component uses Shadow DOM through Vue's custom-element build. It imports the
 | `npm run build`            | Production web-component bundle in `dist/`           |
 | `npm run buildlocal`       | Builds and copies assets into `core/backend/static/` |
 | `npm run lint`             | ESLint and Prettier checks                           |
+| `npm test`                 | Frontend behavior tests                              |
 
 The post-build process generates `loader.js` with the actual hashed JavaScript filename, so embedding pages do not need to know Vite's asset hash.
 
@@ -49,7 +50,7 @@ The post-build process generates `loader.js` with the actual hashed JavaScript f
 
 `core/Dockerfile` has two stages:
 
-1. A Node 26 image installs frontend dependencies, downloads the pinned design-system CSS, and runs the production build.
+1. A Node 26 image installs frontend dependencies, including the local design package, and runs the production build.
 2. A minimal UBI image installs the Python backend with `uv`, copies the backend and built frontend, runs as UID 1001, exposes port 8080, and starts `python app.py`.
 
 The indexer uses its own minimal UBI image and also runs as UID 1001. `/app/artifacts` is group-writable for OpenShift-compatible arbitrary-UID execution.
@@ -68,7 +69,7 @@ Proxy variables are accepted as image build arguments and runtime `NO_PROXY` inc
 
 ## CI and releases
 
-Core CI checks the Python backend, lints and builds the frontend, and builds the combined container. Indexer CI runs Ruff, pytest, and an image build. The two applications release independently from semantic version tags:
+Core CI checks the Python backend, lints, tests and builds the frontend, and builds the combined container. Indexer CI runs Ruff, pytest, and an image build. The two applications release independently from semantic version tags:
 
 | Git tag          | Published image                                          |
 | ---------------- | -------------------------------------------------------- |

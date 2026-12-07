@@ -54,6 +54,12 @@ Linting of source code files (ESLint and Prettier)
 npm run lint
 ```
 
+Run the frontend behavior tests:
+
+```shell
+npm test
+```
+
 Automatic fixing of source code files (Linting and formatting)
 
 ```shell

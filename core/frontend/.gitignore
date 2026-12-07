@@ -146,6 +146,7 @@ typings/
 
 # Output of 'npm pack'
 *.tgz
+!muenchen.de-mde-frontend-0.4.0.tgz
 
 # Yarn Integrity file
 .yarn-integrity
