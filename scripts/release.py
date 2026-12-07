@@ -35,7 +35,9 @@ def git(*args: str) -> str:
     return command("git", *args)
 
 
-def github_api(method: str, path: str, payload: dict | None = None, *, raw: bytes | None = None, allow_missing: bool = False) -> dict:
+def github_api(
+    method: str, path: str, payload: dict | None = None, *, raw: bytes | None = None, allow_missing: bool = False
+) -> dict | list:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
         raise ReleaseError("The project release workflow must provide GitHub Actions' automatic GITHUB_TOKEN.")
@@ -67,6 +69,19 @@ def github_api(method: str, path: str, payload: dict | None = None, *, raw: byte
         raise ReleaseError(f"GitHub API returned HTTP {error.code}: {message}") from error
     except urllib.error.URLError as error:
         raise ReleaseError(f"Could not reach the GitHub API: {error.reason}") from error
+
+
+def find_draft_release(release_path: str, tag: str) -> dict | None:
+    page = 1
+    while True:
+        query = urllib.parse.urlencode({"per_page": 100, "page": page})
+        releases = github_api("GET", f"{release_path}?{query}")
+        if not releases:
+            return None
+        draft = next((item for item in releases if item["tag_name"] == tag and item["draft"]), None)
+        if draft or len(releases) < 100:
+            return draft
+        page += 1
 
 
 def github_repo(remote: str) -> str:
@@ -161,10 +176,11 @@ def publish_bundle(repository: str, bundle: dict, timeout: int) -> None:
         notes.extend(["", "The attached `release.json` records the component versions and source commits for this bundle."])
         manifest = {**bundle, "build_urls": build_urls}
         release_path = f"repos/{repository}/releases"
-        existing = github_api("GET", f"{release_path}/tags/{tag}", allow_missing=True)
-        if existing and not existing["draft"]:
-            print(f"\nProject release already published: {existing['html_url']}")
+        published = github_api("GET", f"{release_path}/tags/{tag}", allow_missing=True)
+        if published and not published["draft"]:
+            print(f"\nProject release already published: {published['html_url']}")
             return
+        existing = find_draft_release(release_path, tag)
         payload = {
             "tag_name": tag,
             "target_commitish": bundle["commit"],

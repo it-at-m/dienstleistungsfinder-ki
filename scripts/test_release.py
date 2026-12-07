@@ -79,7 +79,15 @@ class ReleaseTests(unittest.TestCase):
                 ]
             }
         if method == "GET" and "/releases/tags/" in path:
-            return next((draft for draft in self.drafts.values() if draft["tag_name"] == path.rsplit("/", 1)[1]), {})
+            tag = path.rsplit("/", 1)[1]
+            return next((release_data for release_data, _ in self.published if release_data["tag_name"] == tag), {})
+        if method == "GET" and path.startswith(f"{base}/releases?"):
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query)
+            page = int(query["page"][0])
+            per_page = int(query["per_page"][0])
+            releases = [release_data for release_data, _ in self.published] + list(self.drafts.values())
+            start = (page - 1) * per_page
+            return releases[start : start + per_page]
         if method == "POST" and path == f"{base}/releases":
             assert payload is not None
             identifier = len(self.drafts) + 1
@@ -243,6 +251,17 @@ class ReleaseTests(unittest.TestCase):
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_find_draft_paginates_until_matching_draft(self):
+        first_page = [{"tag_name": f"v0.0.{number}", "draft": True} for number in range(100)]
+        draft = {"tag_name": "v1.0.1", "draft": True, "id": 101}
+        with patch.object(release, "github_api", side_effect=[first_page, [draft]]) as api:
+            result = release.find_draft_release("repos/example/repository/releases", "v1.0.1")
+
+        self.assertEqual(result, draft)
+        self.assertEqual(api.call_count, 2)
+        self.assertEqual(api.call_args_list[0].args[1], "repos/example/repository/releases?per_page=100&page=1")
+        self.assertEqual(api.call_args_list[1].args[1], "repos/example/repository/releases?per_page=100&page=2")
+
     def test_wait_matches_tag_and_commit_and_waits_for_success(self):
         image = {"version": "1.0.1", "tag": "core-v1.0.1", "commit": "a" * 40, "rebuilt": True}
         wrong = {"id": 999, "head_branch": "core-v1.0.0", "head_sha": "a" * 40, "status": "completed", "conclusion": "success"}
