@@ -302,7 +302,7 @@ def release(remote: str, dry_run: bool) -> None:
     try:
         for tag in tags:
             message = json.dumps(bundle, sort_keys=True) if tag == project_tag else f"Release {tag}"
-            git("tag", "-a", tag, "-m", message, commit)
+            git("tag", "-a", "--cleanup=verbatim", tag, "-m", message, commit)
             created.append(tag)
         print(git(*push_args))
     except ReleaseError:

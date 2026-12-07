@@ -149,6 +149,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(manifest["images"]["indexer"]["version"], "2.3.5")
         self.assertIn("Project release published", publication_output)
 
+    def test_project_tag_preserves_bundle_with_custom_comment_character(self):
+        self.command("config", "core.commentChar", "{")
+        self.invoke(["both", "patch", "yes"])
+
+        self.assertEqual(release.load_bundle("v1.0.1")["tag"], "v1.0.1")
+
     def test_single_component_minor_and_major(self):
         self.invoke(["core", "minor", "y"])
         self.assertIn("core-v1.3.0", self.remote_tags())
