@@ -4,7 +4,11 @@ COPY frontend/ .
 USER root
 RUN chown -R node:node /build
 USER node
-RUN npm ci && npm run build
+# Legacy alternative: download the stylesheet during the Docker build instead of
+# using the post-build fetch in processes/post-build.js.
+# RUN mkdir -p /build/dist/assets \
+#     && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css
+RUN npm ci && NODE_USE_ENV_PROXY=1 npm run build
 
 FROM registry.access.redhat.com/ubi10/ubi-minimal:latest@sha256:d63890a635f8f19177bce1775f74f587a47f4456844f1392456c4e3673a48753
 WORKDIR /app
