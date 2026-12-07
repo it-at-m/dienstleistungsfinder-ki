@@ -1,11 +1,9 @@
-FROM registry.access.redhat.com/ubi10/nodejs-24:latest@sha256:a4649e9ead64895034ec8cbb9f1097785035e20950810df9777d30639e79fb0e AS frontend
+FROM node:26.13.0-bookworm-slim@sha256:add5c17c14752c54d2f3d519ec46a3815684d41c33f198bcb09fb998f7dcbf68 AS frontend
 WORKDIR /build
 COPY frontend/ .
 USER root
-RUN mkdir -p /build/dist/assets \
-    && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css \
-    && chown -R 1001:0 /build && chmod -R g+rwX /build
-USER 1001
+RUN chown -R node:node /build
+USER node
 RUN npm ci && npm run build
 
 FROM registry.access.redhat.com/ubi10/ubi-minimal:latest@sha256:d63890a635f8f19177bce1775f74f587a47f4456844f1392456c4e3673a48753

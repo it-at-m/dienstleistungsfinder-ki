@@ -28,7 +28,7 @@
     "vue-tsc": "3.3.13"
   },
   "engines": {
-    "node": "=24.x"
+    "node": "=26.x"
   },
   "name": "dlf-search-webcomponent",
   "private": true,

@@ -49,7 +49,7 @@ Der Post-Build-Prozess erzeugt `loader.js` mit dem tatsächlichen gehashten Java
 
 `core/Dockerfile` hat zwei Stufen:
 
-1. Ein Node-24-UBI-Image installiert Frontend-Abhängigkeiten, lädt das fest versionierte Designsystem-CSS und führt den Produktions-Build aus.
+1. Ein Node-26-Image installiert Frontend-Abhängigkeiten, lädt das fest versionierte Designsystem-CSS und führt den Produktions-Build aus.
 2. Ein minimales UBI-Image installiert das Python-Backend mit `uv`, kopiert Backend und gebautes Frontend, läuft als UID 1001, öffnet Port 8080 und startet `python app.py`.
 
 Der Indexer verwendet ein eigenes minimales UBI-Image und läuft ebenfalls als UID 1001. `/app/artifacts` ist gruppenbeschreibbar, um die Ausführung unter beliebigen OpenShift-UIDs zu unterstützen.

@@ -49,7 +49,7 @@ The post-build process generates `loader.js` with the actual hashed JavaScript f
 
 `core/Dockerfile` has two stages:
 
-1. A Node 24 UBI image installs frontend dependencies, downloads the pinned design-system CSS, and runs the production build.
+1. A Node 26 image installs frontend dependencies, downloads the pinned design-system CSS, and runs the production build.
 2. A minimal UBI image installs the Python backend with `uv`, copies the backend and built frontend, runs as UID 1001, exposes port 8080, and starts `python app.py`.
 
 The indexer uses its own minimal UBI image and also runs as UID 1001. `/app/artifacts` is group-writable for OpenShift-compatible arbitrary-UID execution.

@@ -6,7 +6,7 @@ The quickest complete environment uses Docker Compose. Direct development is use
 
 - Docker with Compose support
 - Python 3.13 and `uv` for direct Python development
-- Node.js 24 and npm for frontend or documentation work
+- Node.js 26 and npm for frontend or documentation work
 - Credentials for the configured OpenAI-compatible and Langfuse endpoints
 
 ## Configure the applications
