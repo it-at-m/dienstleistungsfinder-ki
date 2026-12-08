@@ -18,7 +18,7 @@ defineProps<{
     >
       Häufige Fragen an die KI:
     </h2>
-    <ul class="m-chip-list">
+    <ul class="m-chip-list example-question-list">
       <dlf-example-list-item
         v-for="query in examples"
         :key="query"
@@ -28,3 +28,26 @@ defineProps<{
     </ul>
   </section>
 </template>
+
+<style scoped>
+.example-question-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--mde-spacing-200);
+  row-gap: var(--mde-spacing-100);
+}
+
+.example-question-list :deep(.m-chip) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 4rem;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 36rem) {
+  .example-question-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
