@@ -2,8 +2,8 @@ FROM registry.access.redhat.com/hi/nodejs:26-builder@sha256:c79778552a4484a49c5f
 WORKDIR /build
 COPY frontend/ .
 USER root
-RUN chown -R node:node /build
-USER node
+RUN chown -R 1001:0 /build && chmod -R g+rwX /build
+USER 1001
 
 # RUN mkdir -p /build/dist/assets \
 #     && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css \
