@@ -6,7 +6,7 @@ Eine vollständige Umgebung lässt sich am schnellsten mit Docker Compose starte
 
 - Docker mit Compose-Unterstützung
 - Python 3.13 und `uv` für direkte Python-Entwicklung
-- Node.js 24 und npm für Frontend und Dokumentation
+- Node.js 26 und npm für Frontend und Dokumentation
 - Zugangsdaten für die konfigurierten OpenAI-kompatiblen und Langfuse-Endpunkte
 
 ## Anwendungen konfigurieren

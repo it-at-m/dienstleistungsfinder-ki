@@ -32,7 +32,7 @@ Hostseiten können kommaseparierte Metadatenfilter vorbelegen:
 ></dlf-search-webcomponent>
 ```
 
-Die Komponente verwendet Shadow DOM über den Custom-Element-Build von Vue. Sie importiert das Stylesheet des Münchner Designsystems und bündelt Icon-Sprites sowie Komponentenstile.
+Die Komponente verwendet Shadow DOM über den Custom-Element-Build von Vue. Sie bündelt die Facelift-Stile, Tokens, Schriftarten und Icon-Sprites. Das enthaltene Designpaket ist eine Testversion und muss vor der Bereitstellung durch die freigegebene Produktivversion ersetzt werden.
 
 ## Build-Modi
 
@@ -42,6 +42,7 @@ Die Komponente verwendet Shadow DOM über den Custom-Element-Build von Vue. Sie 
 | `npm run build`           | Produktives Web-Component-Bundle in `dist/`             |
 | `npm run buildlocal`      | Build und Kopie der Dateien nach `core/backend/static/` |
 | `npm run lint`            | ESLint- und Prettier-Prüfungen                          |
+| `npm test`                | Verhaltenstests für das Frontend                        |
 
 Der Post-Build-Prozess erzeugt `loader.js` mit dem tatsächlichen gehashten JavaScript-Dateinamen. Einbettende Seiten müssen den Vite-Asset-Hash daher nicht kennen.
 
@@ -49,7 +50,7 @@ Der Post-Build-Prozess erzeugt `loader.js` mit dem tatsächlichen gehashten Java
 
 `core/Dockerfile` hat zwei Stufen:
 
-1. Ein Node-24-UBI-Image installiert Frontend-Abhängigkeiten, lädt das fest versionierte Designsystem-CSS und führt den Produktions-Build aus.
+1. Ein Node-26-Image installiert Frontend-Abhängigkeiten einschließlich des lokalen Designpakets und führt den Produktions-Build aus.
 2. Ein minimales UBI-Image installiert das Python-Backend mit `uv`, kopiert Backend und gebautes Frontend, läuft als UID 1001, öffnet Port 8080 und startet `python app.py`.
 
 Der Indexer verwendet ein eigenes minimales UBI-Image und läuft ebenfalls als UID 1001. `/app/artifacts` ist gruppenbeschreibbar, um die Ausführung unter beliebigen OpenShift-UIDs zu unterstützen.
@@ -68,7 +69,7 @@ Proxy-Variablen werden als Build-Argumente akzeptiert. Zur Laufzeit enthält `NO
 
 ## CI und Releases
 
-Core-CI prüft das Python-Backend, lintet und baut das Frontend und baut den kombinierten Container. Indexer-CI führt Ruff, pytest und einen Image-Build aus. Beide Anwendungen werden unabhängig über semantische Versions-Tags veröffentlicht:
+Core-CI prüft das Python-Backend, lintet, testet und baut das Frontend und baut den kombinierten Container. Indexer-CI führt Ruff, pytest und einen Image-Build aus. Beide Anwendungen werden unabhängig über semantische Versions-Tags veröffentlicht:
 
 | Git-Tag          | Veröffentlichtes Image                                   |
 | ---------------- | -------------------------------------------------------- |

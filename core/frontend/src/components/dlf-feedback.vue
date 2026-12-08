@@ -75,29 +75,29 @@ const openKIMuenchen = () => {
 };
 </script>
 <template>
-  <div
-    class="feedback-container"
-    style="background-color: #e5eef5"
-  >
-    <div class="container">
-      <div
-        class="m-callout feedback-callout callout-margin"
-        style="background-color: #ffffff"
-      >
+  <div class="feedback-container">
+    <div class="feedback-inner">
+      <div class="m-callout m-callout--default feedback-callout">
         <div class="m-callout__inner">
+          <div class="m-callout__icon">
+            <svg
+              aria-hidden="true"
+              class="icon"
+            >
+              <use xlink:href="#icon-information" />
+            </svg>
+          </div>
           <div class="m-callout__body">
             <div class="m-callout__body__inner">
-              <div class="m-callout__headline">
-                <h2>
-                  <template v-if="state == FeedbackState.CONTEXTUAL">
-                    Haben Sie eine passende Antwort erhalten?
-                  </template>
-                  <template v-else-if="state == FeedbackState.PENDING_SEARCH">
-                    Lernen Sie unsere KI-Suche besser kennen!
-                  </template>
-                  <template v-else> Danke für Ihre Rückmeldung! </template>
-                </h2>
-              </div>
+              <h2 class="m-callout__headline">
+                <template v-if="state == FeedbackState.CONTEXTUAL">
+                  Haben Sie eine passende Antwort erhalten?
+                </template>
+                <template v-else-if="state == FeedbackState.PENDING_SEARCH">
+                  Lernen Sie unsere KI-Suche besser kennen!
+                </template>
+                <template v-else> Danke für Ihre Rückmeldung! </template>
+              </h2>
 
               <div class="m-callout__content">
                 <template v-if="state == FeedbackState.PENDING_SEARCH">
@@ -203,8 +203,13 @@ const openKIMuenchen = () => {
 </template>
 <style scoped>
 .feedback-container {
-  padding-bottom: 40px;
-  padding-top: 40px;
+  padding: 40px 24px;
+  background-color: var(--mde-color-accent-brand-subtle);
+}
+
+.feedback-inner {
+  max-width: 47rem;
+  margin-inline: auto;
 }
 
 .feedback-button {
@@ -212,14 +217,9 @@ const openKIMuenchen = () => {
 }
 
 .feedback-hint {
-  color: var(--color-neutrals-grey, #3a5368);
+  color: var(--mde-color-text-muted);
   font-size: 0.9rem;
   margin: 0;
-}
-
-.callout-margin {
-  margin-left: 20%;
-  margin-right: 20%;
 }
 
 .m-callout__content ul li {
@@ -227,8 +227,7 @@ const openKIMuenchen = () => {
 }
 
 .feedback-callout {
-  padding-top: 32px;
-  margin-top: 0;
+  margin: 0;
 }
 
 .open-extern-button {
@@ -246,9 +245,8 @@ const openKIMuenchen = () => {
 }
 
 @media screen and (max-width: 768px) {
-  .callout-margin {
-    margin-left: 0%;
-    margin-right: 0%;
+  .feedback-container {
+    padding-inline: 16px;
   }
 
   .feedback-button {
