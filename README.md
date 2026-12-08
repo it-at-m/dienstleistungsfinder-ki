@@ -14,7 +14,7 @@ OpenShift manifests, secrets, schedules, environment-specific endpoints, and dep
 
 ## Local development
 
-Requirements are Docker, Python 3.13 with [uv](https://docs.astral.sh/uv/), and Node.js 24.
+Requirements are Docker, Python 3.13 with [uv](https://docs.astral.sh/uv/), and Node.js 26.
 
 ```shell
 cp core/backend/.env.example core/backend/.env

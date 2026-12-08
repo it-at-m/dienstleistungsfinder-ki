@@ -93,7 +93,7 @@ ul > li {
 }
 
 .bluecolor {
-  color: var(--color-brand-main-blue);
+  color: var(--mde-color-action-default);
 }
 
 .header {
@@ -135,7 +135,7 @@ ul > li {
 .document-container {
   margin-bottom: 32px;
   padding-bottom: 32px;
-  border-bottom: 1px solid #e5eef5;
+  border-bottom: 1px solid var(--mde-color-palette-neutral-200);
   padding-left: 2.5%;
   padding-right: 2%;
 }
@@ -143,7 +143,7 @@ ul > li {
 .last-document {
   margin-bottom: 0px;
   padding-bottom: 32px;
-  border-bottom: 1px solid #e5eef5;
+  border-bottom: 1px solid var(--mde-color-palette-neutral-200);
   padding-left: 2.5%;
   padding-right: 2%;
 }

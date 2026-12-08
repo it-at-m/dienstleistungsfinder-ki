@@ -37,7 +37,7 @@ const modelValue = defineModel<boolean>({ default: false });
   bottom: 0;
   -webkit-transition: 0.4s;
   transition: 0.4s;
-  background-color: var(--color-brand-main-blue);
+  background-color: var(--mde-color-action-default);
 }
 
 .slider:before {
@@ -47,13 +47,14 @@ const modelValue = defineModel<boolean>({ default: false });
   width: 26px;
   left: 4px;
   bottom: 4px;
-  background-color: var(--color-neutrals-blue-xlight);
+  background-color: var(--mde-color-background-body);
   -webkit-transition: 0.4s;
   transition: 0.4s;
 }
 
 input:focus + .slider {
-  box-shadow: 0 0 1px var(--color-brand-main-blue);
+  outline: var(--mde-focus-ring-width) solid var(--mde-color-focus-outline);
+  outline-offset: var(--mde-focus-ring-offset);
 }
 
 input:checked + .slider:before {

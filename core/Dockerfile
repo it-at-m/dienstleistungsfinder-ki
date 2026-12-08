@@ -1,12 +1,18 @@
-FROM registry.access.redhat.com/ubi10/nodejs-24:latest@sha256:a4649e9ead64895034ec8cbb9f1097785035e20950810df9777d30639e79fb0e AS frontend
+FROM registry.access.redhat.com/hi/nodejs:26-builder@sha256:c79778552a4484a49c5f9a68829bd40b6a4490760ca948d88181a91f199e9cda AS frontend
 WORKDIR /build
 COPY frontend/ .
 USER root
-RUN mkdir -p /build/dist/assets \
-    && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css \
-    && chown -R 1001:0 /build && chmod -R g+rwX /build
+RUN chown -R 1001:0 /build && chmod -R g+rwX /build
 USER 1001
-RUN npm ci && npm run build
+
+# Legacy alternative: download the stylesheet during the Docker build instead of
+# using the post-build fetch in processes/post-build.js.
+# RUN mkdir -p /build/dist/assets \
+#     && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css \
+#     && chown -R 1001:0 /build && chmod -R g+rwX /build
+# USER 1001
+
+RUN npm ci && NODE_USE_ENV_PROXY=1 npm run build
 
 FROM registry.access.redhat.com/ubi10/ubi-minimal:latest@sha256:d63890a635f8f19177bce1775f74f587a47f4456844f1392456c4e3673a48753
 WORKDIR /app
