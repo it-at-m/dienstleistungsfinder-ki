@@ -5,6 +5,8 @@ USER root
 RUN chown -R 1001:0 /build && chmod -R g+rwX /build
 USER 1001
 
+# Legacy alternative: download the stylesheet during the Docker build instead of
+# using the post-build fetch in processes/post-build.js.
 # RUN mkdir -p /build/dist/assets \
 #     && curl -fSL "https://assets.muenchen.de/mde/1.1.19/css/style.css" -o /build/dist/assets/mde-style.css \
 #     && chown -R 1001:0 /build && chmod -R g+rwX /build
