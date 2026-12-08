@@ -1,13 +1,14 @@
 {
   "dependencies": {
+    "@muenchen.de/mde-frontend": "file:muenchen.de-mde-frontend-0.4.0.tgz",
     "@muenchen/muc-patternlab-vue": "11.0.1",
     "@vueuse/core": "14.4.0",
     "markdown-it": "15.0.3",
     "vue": "3.5.44"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
     "@emnapi/runtime": "1.11.3",
+    "@eslint/js": "10.0.1",
     "@muenchen/prettier-codeformat": "1.0.2",
     "@tsconfig/node-lts": "24.0.1",
     "@types/markdown-it": "14.2.0",
@@ -40,7 +41,8 @@
     "fix": "prettier . --write && eslint . --fix",
     "lint": "prettier . --check && eslint . && vue-tsc --noEmit",
     "post-build": "node ./processes/post-build.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "type": "module",
   "version": "0.1.0"

@@ -16,7 +16,7 @@ Guidance for AI coding agents in this repository.
 # Backend
 cd core/backend && uv sync --locked && uv run ruff check . && uv run pytest
 # Frontend
-cd core/frontend && npm ci && npm run lint && npm run build
+cd core/frontend && npm ci && npm run lint && npm test && npm run build
 # Indexer
 cd indexer && uv sync --locked && uv run ruff check . && uv run pytest
 ```
@@ -38,7 +38,7 @@ cd indexer && uv sync --locked && uv run ruff check . && uv run pytest
 
 - `npm run lint` = prettier --check + eslint + `vue-tsc --noEmit`; `npm run fix` autofixes both.
 - `npm run dev` serves only the frontend on http://localhost:8082/ (API base via `VITE_VUE_APP_API_URL`, fallback same origin — see `src/util/constants.ts`); combine with the backend for a full app on 8080.
-- Vitest is configured but there is no `test` script and no test files; frontend CI runs lint + build only.
+- Frontend CI runs lint, Vitest, and build.
 
 ## Environment & Compose
 

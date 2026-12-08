@@ -240,10 +240,10 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  background: #eef3ff;
-  border: 1px solid #c9d6ff;
-  border-radius: 14px;
-  color: #1b2a4e;
+  background: var(--mde-color-background-body);
+  border: 1px solid var(--mde-color-action-default);
+  border-radius: var(--mde-border-radius-pill);
+  color: var(--mde-color-action-default);
 }
 
 .list-picker__chip-text {
@@ -256,7 +256,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   font-size: 16px;
   line-height: 1;
-  color: #1b2a4e;
+  color: var(--mde-color-action-default);
 }
 
 .list-picker__add {
@@ -265,10 +265,10 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background: #eef3ff;
-  border: 1px solid #c9d6ff;
+  background: var(--mde-color-background-body);
+  border: 1px solid var(--mde-color-action-default);
   border-radius: 50%;
-  color: #1b2a4e;
+  color: var(--mde-color-action-default);
   font-size: 20px;
   cursor: pointer;
   transition:
@@ -284,13 +284,13 @@ onBeforeUnmount(() => {
 
 .list-picker__add:not(:disabled):hover,
 .list-picker__add:not(:disabled):focus {
-  background: #e0e8ff;
-  border-color: #b3c4ff;
+  background: var(--mde-color-background-subtle);
+  border-color: var(--mde-color-action-hover);
 }
 
 .list-picker__add:focus {
-  outline: 3px solid rgba(36, 59, 114, 0.25);
-  outline-offset: 2px;
+  outline: var(--mde-focus-ring-width) solid var(--mde-color-focus-outline);
+  outline-offset: var(--mde-focus-ring-offset);
 }
 
 .list-picker__input-wrapper {
@@ -300,8 +300,8 @@ onBeforeUnmount(() => {
 .list-picker__input {
   min-width: 200px;
   padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid #c7c7c7;
+  border-radius: var(--mde-border-radius-sm);
+  border: 1px solid var(--mde-color-text-muted);
 }
 
 .list-picker__suggestions {
@@ -310,8 +310,8 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   z-index: 10;
-  background: #fff;
-  border: 1px solid #c7c7c7;
+  background: var(--mde-color-background-body);
+  border: 1px solid var(--mde-color-text-muted);
   border-top: none;
   max-height: 220px;
   overflow-y: auto;
@@ -322,18 +322,18 @@ onBeforeUnmount(() => {
   width: 100%;
   text-align: left;
   padding: 8px 10px;
-  background: #fff;
+  background: var(--mde-color-background-body);
   border: none;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--mde-color-palette-neutral-200);
   cursor: pointer;
 }
 
 .list-picker__suggestion:hover {
-  background: #f5f7ff;
+  background: var(--mde-color-background-subtle);
 }
 
 .list-picker__error {
-  color: #a40000;
+  color: var(--mde-color-palette-red-700);
   font-size: 0.9rem;
   margin-top: 4px;
 }

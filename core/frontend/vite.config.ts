@@ -8,8 +8,14 @@ import vueDevTools from "vite-plugin-vue-devtools";
 export default defineConfig(({ mode }) => {
   const isDevelopment = mode === "development";
   return {
+    base: "./",
     plugins: [
       vue({
+        template: {
+          compilerOptions: {
+            isCustomElement: (tag) => tag === "m-intro",
+          },
+        },
         features: {
           customElement: true,
           optionsAPI: isDevelopment,
