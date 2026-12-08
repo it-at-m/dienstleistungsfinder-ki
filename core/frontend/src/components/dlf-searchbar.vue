@@ -74,6 +74,12 @@ watch(
 </template>
 
 <style scoped>
+.m-intro__search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
 .clear-search {
   display: inline-flex;
   align-items: center;
