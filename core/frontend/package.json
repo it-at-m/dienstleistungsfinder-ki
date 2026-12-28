@@ -3,8 +3,8 @@
     "@muenchen.de/mde-frontend": "file:muenchen.de-mde-frontend-0.4.0.tgz",
     "@muenchen/muc-patternlab-vue": "11.0.1",
     "@vueuse/core": "14.4.0",
-    "markdown-it": "15.0.3",
-    "vue": "3.5.44"
+    "markdown-it": "15.2.1",
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@emnapi/runtime": "1.11.3",
@@ -12,21 +12,21 @@
     "@muenchen/prettier-codeformat": "1.0.2",
     "@tsconfig/node-lts": "24.0.1",
     "@types/markdown-it": "14.2.0",
-    "@types/node": "26.6.5",
-    "@vitejs/plugin-vue": "6.0.10",
+    "@types/node": "26.6.12",
+    "@vitejs/plugin-vue": "6.1.2",
     "@vue/eslint-config-prettier": "10.2.0",
     "@vue/eslint-config-typescript": "14.9.0",
-    "@vue/test-utils": "2.5.1",
+    "@vue/test-utils": "2.6.0",
     "@vue/tsconfig": "0.9.1",
-    "eslint": "10.13.0",
-    "eslint-plugin-vue": "10.11.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-vue": "10.14.0",
     "jsdom": "29.1.1",
-    "prettier": "3.9.10",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
     "vite": "7.3.7",
     "vite-plugin-vue-devtools": "8.2.1",
     "vitest": "4.1.12",
-    "vue-tsc": "3.3.13"
+    "vue-tsc": "3.4.4"
   },
   "engines": {
     "node": "=26.x"
