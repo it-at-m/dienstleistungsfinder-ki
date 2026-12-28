@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/hi/nodejs:26-builder@sha256:c79778552a4484a49c5f9a68829bd40b6a4490760ca948d88181a91f199e9cda AS frontend
+FROM registry.access.redhat.com/hi/nodejs:26-builder@sha256:e97f93d12947ccd1534f44a4ad9a1ede59d8df95ac849b46dd5c2d6b99c6da41 AS frontend
 WORKDIR /build
 COPY frontend/ .
 USER root
@@ -14,11 +14,11 @@ USER 1001
 
 RUN npm ci && NODE_USE_ENV_PROXY=1 npm run build
 
-FROM registry.access.redhat.com/ubi10/ubi-minimal:latest@sha256:d63890a635f8f19177bce1775f74f587a47f4456844f1392456c4e3673a48753
+FROM registry.access.redhat.com/ubi10/ubi-minimal:latest@sha256:370f1ad9dd0476c032fd13e8d62804ae1d076721300eaa28146ca4c9a9fe0686
 WORKDIR /app
 ARG UV_HTTP_TIMEOUT=300
 ARG UV_HTTP_RETRIES=10
-COPY --from=ghcr.io/astral-sh/uv:latest@sha256:d3b601f0c7b118bc1753febf7c41cc80981df678445e0254284eecf84db79a7d /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:latest@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /bin/
 ENV UV_COMPILE_BYTECODE=0 UV_LINK_MODE=copy
 COPY backend/pyproject.toml backend/.python-version backend/uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --no-dev --locked --no-install-project
